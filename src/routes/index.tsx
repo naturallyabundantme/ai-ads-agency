@@ -1,24 +1,289 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "AI ADS Agency — 14-Day Free Trial, Ads Live in 48hrs" },
+      {
+        name: "description",
+        content:
+          "AI ADS Agency launches your ad campaigns in 48 hours. Start with a 14-day free trial, then ongoing management from $100/wk. A service from Growth Monster.",
+      },
+      { property: "og:title", content: "AI ADS Agency — 14-Day Free Trial, Ads Live in 48hrs" },
+      {
+        property: "og:description",
+        content:
+          "Ads running in 48hrs. 14-day free trial, then from $100/wk ongoing management. Book your onboarding today.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: LandingPage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const LOGO =
+  "https://assets.cdn.filesafe.space/uDrkCUWr9CIY1iBpi0Qc/media/67904b84070992864853177f.png";
+
+function Logo({ className = "h-10" }: { className?: string }) {
+  return <img src={LOGO} alt="AI ADS Agency logo" className={className} loading="eager" />;
+}
+
+function CtaButton({ children, large = false }: { children: string; large?: boolean }) {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
+    <a
+      href="#onboarding"
+      className={
+        large
+          ? "inline-flex items-center justify-center rounded-full bg-primary px-10 py-5 text-lg font-bold text-primary-foreground shadow-lg shadow-primary/30 transition-transform hover:scale-[1.03] hover:bg-lime-bright"
+          : "inline-flex items-center justify-center rounded-full bg-primary px-7 py-3.5 text-base font-bold text-primary-foreground transition-colors hover:bg-lime-bright"
+      }
     >
-      <img
-        data-vibe-blank-page-placeholder="REMOVE_THIS"
-        src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIHJ4PSIyNCIgZmlsbD0iI2YxZWZlNyIvPjxwYXRoIGQ9Ik0xMDAgNjR2NzJNNjQgMTAwaDcyIiBzdHJva2U9IiNjOWM0YjUiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"
-        alt="Your app will live here!"
-      />
+      {children}
+    </a>
+  );
+}
+
+function LandingPage() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Header */}
+      <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <Logo className="h-11 w-auto" />
+          <CtaButton>Book Your Onboarding</CtaButton>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(60% 50% at 50% 0%, var(--accent) 0%, transparent 70%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-5xl px-6 pb-20 pt-20 text-center md:pt-28">
+          <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-secondary px-4 py-1.5 text-sm font-semibold text-ink-soft">
+            <span className="h-2 w-2 rounded-full bg-primary" />
+            A service offering from Growth Monster
+          </p>
+          <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
+            Your ads could be running in{" "}
+            <span className="text-primary">48 hours.</span>
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
+            AI ADS Agency plans, launches, and manages your ad campaigns with AI
+            precision — so you get results without the agency price tag. Start
+            with a <strong className="text-foreground">14-day free trial</strong>,
+            then ongoing management from{" "}
+            <strong className="text-foreground">$100/week</strong>.
+          </p>
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <CtaButton large>Book Your Onboarding</CtaButton>
+          </div>
+          <p className="mt-4 text-sm text-muted-foreground">
+            14-day free trial · No commitment · Cancel anytime
+          </p>
+
+          {/* Quick facts */}
+          <div className="mx-auto mt-16 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
+            {[
+              { k: "48hrs", v: "From onboarding to live ads" },
+              { k: "14 days", v: "Free trial — full service" },
+              { k: "$100/wk", v: "Ongoing management, starting at" },
+            ].map((f) => (
+              <div
+                key={f.k}
+                className="rounded-2xl border border-border bg-card p-6 shadow-sm"
+              >
+                <div className="font-display text-3xl font-extrabold text-primary">
+                  {f.k}
+                </div>
+                <div className="mt-1 text-sm text-muted-foreground">{f.v}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Story */}
+      <section className="bg-card py-20">
+        <div className="mx-auto max-w-4xl px-6">
+          <h2 className="text-center text-3xl font-extrabold md:text-4xl">
+            The story: ads shouldn't take months
+          </h2>
+          <div className="mt-10 space-y-6 text-lg leading-relaxed text-muted-foreground">
+            <p>
+              Most businesses lose weeks — sometimes months — waiting on
+              traditional agencies: strategy calls, creative rounds, media
+              plans, onboarding invoices. Meanwhile, your competitors are
+              collecting the customers you could be reaching today.
+            </p>
+            <p>
+              We built AI ADS Agency to fix that. Backed by{" "}
+              <a
+                href="https://growthmonster.org"
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-primary underline underline-offset-4"
+              >
+                Growth Monster
+              </a>
+              , we combine proven ad strategy with AI-driven speed: audience
+              research, creative, and campaign build-out happen in hours, not
+              weeks. You approve, we launch — and your ads are live within 48
+              hours of onboarding.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {[
+              {
+                n: "1",
+                t: "Book onboarding",
+                d: "A quick call to understand your business, offer, and goals.",
+              },
+              {
+                n: "2",
+                t: "We build & launch",
+                d: "AI-powered campaign setup, creative, and targeting — live in 48hrs.",
+              },
+              {
+                n: "3",
+                t: "We manage & optimize",
+                d: "Continuous monitoring and optimization from $100/week.",
+              },
+            ].map((s) => (
+              <div
+                key={s.n}
+                className="rounded-2xl border border-border bg-background p-6"
+              >
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary font-display font-extrabold text-primary-foreground">
+                  {s.n}
+                </div>
+                <h3 className="mt-4 font-bold">{s.t}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{s.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Payoff */}
+      <section className="py-20">
+        <div className="mx-auto max-w-4xl px-6 text-center">
+          <h2 className="text-3xl font-extrabold md:text-4xl">
+            The payoff: customers, not complexity
+          </h2>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
+            You don't pay for meetings, dashboards, or account managers. You pay
+            for one thing — campaigns that bring in business. Here's what you
+            get:
+          </p>
+          <div className="mt-12 grid gap-4 text-left md:grid-cols-2">
+            {[
+              {
+                t: "Ads live in 48 hours",
+                d: "Onboarding to launch in two days — no waiting, no delays.",
+              },
+              {
+                t: "14-day free trial",
+                d: "Experience the full service before you pay a cent.",
+              },
+              {
+                t: "From $100/week management",
+                d: "Ongoing optimization at a fraction of traditional agency fees.",
+              },
+              {
+                t: "AI-driven optimization",
+                d: "Budgets, targeting, and creative tuned continuously for performance.",
+              },
+            ].map((b) => (
+              <div
+                key={b.t}
+                className="rounded-2xl border border-border bg-card p-6 shadow-sm"
+              >
+                <h3 className="font-bold text-foreground">{b.t}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{b.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing / offer */}
+      <section className="bg-ink py-20 text-white">
+        <div className="mx-auto max-w-4xl px-6 text-center">
+          <h2 className="text-3xl font-extrabold md:text-4xl">
+            One simple offer
+          </h2>
+          <div className="mx-auto mt-12 max-w-md rounded-3xl border border-primary/40 bg-white/5 p-10 backdrop-blur">
+            <div className="font-display text-6xl font-extrabold text-primary">
+              $0
+            </div>
+            <p className="mt-2 font-semibold">First 14 days — free trial</p>
+            <div className="my-6 h-px bg-white/15" />
+            <p className="text-sm text-white/70">Then ongoing management</p>
+            <div className="mt-1 font-display text-3xl font-extrabold">
+              Starting at $100<span className="text-lg">/week</span>
+            </div>
+            <ul className="mt-8 space-y-3 text-left text-sm text-white/80">
+              {[
+                "Campaign strategy & setup",
+                "Ad creative & copy",
+                "Launch within 48 hours of onboarding",
+                "Continuous monitoring & optimization",
+                "Cancel anytime",
+              ].map((i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <span className="mt-0.5 text-primary">✓</span>
+                  {i}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8">
+              <CtaButton large>Book Your Onboarding</CtaButton>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section id="onboarding" className="py-24">
+        <div className="mx-auto max-w-3xl px-6 text-center">
+          <Logo className="mx-auto h-14 w-auto" />
+          <h2 className="mt-8 text-3xl font-extrabold md:text-5xl">
+            Ready to see your ads running in 48 hours?
+          </h2>
+          <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
+            Book your onboarding call today. Your 14-day free trial starts the
+            moment we do.
+          </p>
+          <div className="mt-10">
+            <CtaButton large>Book Your Onboarding</CtaButton>
+          </div>
+          <p className="mt-6 text-sm text-muted-foreground">
+            AI ADS Agency is a service offering from{" "}
+            <a
+              href="https://growthmonster.org"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-primary underline underline-offset-4"
+            >
+              growthmonster.org
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <footer className="border-t border-border py-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-sm text-muted-foreground sm:flex-row">
+          <Logo className="h-8 w-auto" />
+          <p>© {new Date().getFullYear()} AI ADS Agency · A Growth Monster service</p>
+        </div>
+      </footer>
     </div>
   );
 }
