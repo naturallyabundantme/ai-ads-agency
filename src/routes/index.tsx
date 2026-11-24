@@ -92,7 +92,7 @@ function LandingPage() {
             {[
               { k: "48hrs", v: "From onboarding to live ads" },
               { k: "14 days", v: "Free trial — full service" },
-              { k: "$100/wk", v: "Ongoing management, starting at" },
+              { k: "$100/wk", v: "Ongoing starting at" },
             ].map((f) => (
               <div key={f.k} className="rounded-2xl border border-border bg-card p-6 shadow-sm">
                 <div className="text-sm text-muted-foreground">{f.v}</div>
