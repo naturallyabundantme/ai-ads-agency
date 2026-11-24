@@ -107,6 +107,9 @@ function LandingPage() {
         </div>
       </section>
 
+      {/* Testimonials */}
+      <Testimonials />
+
       {/* Social proof */}
       <section className="py-20">
         <div className="mx-auto max-w-5xl px-6">
@@ -166,9 +169,6 @@ function LandingPage() {
           </div>
         </div>
       </section>
-
-      {/* Testimonials */}
-      <Testimonials />
 
       {/* Story */}
       <section className="bg-card py-20">
