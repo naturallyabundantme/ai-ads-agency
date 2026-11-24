@@ -19,7 +19,7 @@ const videoTestimonials = [
   },
   {
     name: "Reisha Terene",
-    role: "Client",
+    role: "Coaching Client",
     videoUrl:
       "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447c12f954816af8d2d.mp4",
     poster:
@@ -27,7 +27,7 @@ const videoTestimonials = [
   },
   {
     name: "Santosh",
-    role: "Client",
+    role: "Consultation",
     videoUrl:
       "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447a3b05e73b2a129ef.mp4",
     poster:
@@ -52,17 +52,17 @@ const textTestimonials = [
   {
     q: "Very informative and knowledgeable.",
     n: "Lainie",
-    r: "Client",
+    r: "Consultation",
   },
   {
     q: "Thanks to the team's willingness to listen without judgement and simple, grounded strategies, I'm in a completely different place today.",
     n: "Reisha Terene",
-    r: "Client",
+    r: "Coaching Client",
   },
   {
     q: "Beautiful little taste of the quality heartfelt work. Even in a short time I was helped gain clarity and perspective and felt so heard. Very grateful for such an experience.",
     n: "Cheyne Kilburn",
-    r: "★ 5 Stars",
+    r: "Consultation",
   },
 ];
 
