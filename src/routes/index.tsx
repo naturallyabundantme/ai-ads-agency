@@ -242,7 +242,8 @@ function LandingPage() {
             Ready for qualified leads in 48 hours?
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
-            Book your onboarding call today. Your 14-day free trial starts the moment we do.
+            Book your onboarding call today. Your 14-day free trial starts from the date of your
+            onboarding call.
           </p>
           <div className="mt-10">
             <CtaButton large>Book Your Onboarding</CtaButton>
