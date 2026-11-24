@@ -75,7 +75,7 @@ function LandingPage() {
             Monster
           </p>
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
-            Your ads could be running in <span className="text-primary">48 hours.</span>
+            You could have qualified leads in <span className="text-primary">48 hours.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
             AI ADS Agency plans, launches, and manages your ad campaigns with precision — so you get
