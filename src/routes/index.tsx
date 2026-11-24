@@ -72,8 +72,16 @@ function LandingPage() {
         />
         <div className="relative mx-auto max-w-5xl px-6 pb-20 pt-20 text-center md:pt-28">
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-secondary px-4 py-1.5 text-sm font-semibold text-ink-soft">
-            <span className="h-2 w-2 rounded-full bg-primary" />A service offering from Growth
-            Monster
+            <span className="h-2 w-2 rounded-full bg-primary" />
+            by{" "}
+            <a
+              href="https://growthmonster.org?utm_source=aiads.agency&utm_medium=referral&utm_campaign=landing_page"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-primary underline underline-offset-4"
+            >
+              Growth Monster
+            </a>
           </p>
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
             You could have qualified leads in <span className="text-primary">48 hours.</span>
