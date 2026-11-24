@@ -51,8 +51,11 @@ function LandingPage() {
     <div className="min-h-screen bg-background text-foreground">
       {/* Header */}
       <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
           <Logo className="h-11 w-auto" />
+          <p className="hidden text-center text-sm font-semibold text-ink-soft md:block">
+            14 Days Free, Ads Running In 48 Hours, $100/week Ongoing (No Obligation).
+          </p>
           <CtaButton>Book Your Onboarding</CtaButton>
         </div>
       </header>
