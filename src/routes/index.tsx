@@ -239,7 +239,7 @@ function LandingPage() {
         <div className="mx-auto max-w-3xl px-6 text-center">
           <Logo className="mx-auto h-14 w-auto" />
           <h2 className="mt-8 text-3xl font-extrabold md:text-5xl">
-            Ready to see your ads running in 48 hours?
+            Ready for qualified leads in 48 hours?
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
             Book your onboarding call today. Your 14-day free trial starts the moment we do.
