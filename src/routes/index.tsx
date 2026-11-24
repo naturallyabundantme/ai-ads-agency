@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { fetchCalendarFreeSlots, submitCalendarBooking, getBrowserTimezone } from "../lib/booking";
+import { Testimonials } from "../components/Testimonials";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -220,43 +221,11 @@ function LandingPage() {
               </div>
             ))}
           </div>
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
-            {[
-              {
-                q: "They immediately stepped in and delivered a key marketing document within an extremely tight timeframe — a very high professional standard, aligned perfectly with my branding.",
-                n: "Ann-Maree",
-                r: "SelectWise Property Group",
-              },
-              {
-                q: "Very informative and knowledgeable. The team made the whole process simple and clear from day one.",
-                n: "Lainie",
-                r: "Client",
-              },
-              {
-                q: "Thanks to the team's willingness to listen without judgement and simple, grounded strategies, I'm in a completely different place today.",
-                n: "Reisha Terene",
-                r: "Client",
-              },
-            ].map((t) => (
-              <figure
-                key={t.n}
-                className="flex flex-col rounded-2xl border border-border bg-background p-6"
-              >
-                <div className="text-primary" aria-hidden>
-                  ★★★★★
-                </div>
-                <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  "{t.q}"
-                </blockquote>
-                <figcaption className="mt-4">
-                  <div className="font-bold text-foreground">{t.n}</div>
-                  <div className="text-sm text-muted-foreground">{t.r}</div>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
         </div>
       </section>
+
+      {/* Testimonials */}
+      <Testimonials />
 
       {/* Story */}
       <section className="bg-card py-20">
