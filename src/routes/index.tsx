@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
 });
 
 const LOGO =
-  "https://assets.cdn.filesafe.space/uDrkCUWr9CIY1iBpi0Qc/media/67904b84070992864853177f.png";
+  "https://vibe.filesafe.space/1778628802495096443/assets/ba3d255a-62e0-4760-9f9f-89e2010ccb09.webp";
 
 function Logo({ className = "h-10" }: { className?: string }) {
   return <img src={LOGO} alt="AI ADS Agency logo" className={className} loading="eager" />;
@@ -95,8 +95,8 @@ function LandingPage() {
               { k: "$100/wk", v: "Ongoing management, starting at" },
             ].map((f) => (
               <div key={f.k} className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-                <div className="font-display text-3xl font-extrabold text-primary">{f.k}</div>
-                <div className="mt-1 text-sm text-muted-foreground">{f.v}</div>
+                <div className="text-sm text-muted-foreground">{f.v}</div>
+                <div className="mt-1 font-display text-3xl font-extrabold text-primary">{f.k}</div>
               </div>
             ))}
           </div>
