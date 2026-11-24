@@ -173,7 +173,7 @@ function LandingPage() {
             Backed by Growth Monster — the team behind results for brands across real estate,
             retail, design, and e-commerce.
           </p>
-          <div className="mt-10 grid grid-cols-2 items-center gap-4 sm:grid-cols-3 md:grid-cols-6">
+          <div className="mt-10 grid grid-cols-2 items-center gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
             {[
               {
                 src: "https://assets.cdn.filesafe.space/uDrkCUWr9CIY1iBpi0Qc/media/69ba0c67dac584656fb41454.png",
@@ -183,6 +183,7 @@ function LandingPage() {
                 src: "https://vibe.filesafe.space/1778784211345089200/attachments/134f705e-1497-49a0-94d6-638d3e3bbf9a.png",
                 alt: "BuyIt4U",
               },
+              { wordmark: "Launcha" },
               {
                 src: "https://vibe.filesafe.space/1778784211345089200/attachments/d4d5ca77-92d9-4ece-b67b-b37e84f72fb3.png",
                 alt: "Kraft People",
@@ -201,15 +202,21 @@ function LandingPage() {
               },
             ].map((c) => (
               <div
-                key={c.alt}
+                key={c.alt ?? c.wordmark}
                 className="flex h-20 items-center justify-center rounded-2xl border border-border bg-background p-4"
               >
-                <img
-                  src={c.src}
-                  alt={`${c.alt} logo`}
-                  loading="lazy"
-                  className="max-h-full max-w-full object-contain opacity-70 transition-opacity hover:opacity-100"
-                />
+                {c.wordmark ? (
+                  <span className="font-display text-xl font-bold tracking-wide text-muted-foreground opacity-70 transition-opacity hover:opacity-100">
+                    {c.wordmark}
+                  </span>
+                ) : (
+                  <img
+                    src={c.src}
+                    alt={`${c.alt} logo`}
+                    loading="lazy"
+                    className="max-h-full max-w-full object-contain opacity-70 transition-opacity hover:opacity-100"
+                  />
+                )}
               </div>
             ))}
           </div>
