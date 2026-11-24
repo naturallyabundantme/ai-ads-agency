@@ -78,8 +78,8 @@ function LandingPage() {
             Your ads could be running in <span className="text-primary">48 hours.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
-            AI ADS Agency plans, launches, and manages your ad campaigns with AI precision — so you
-            get results without the agency price tag. Start with a{" "}
+            AI ADS Agency plans, launches, and manages your ad campaigns with precision — so you get
+            results without the agency price tag. Start with a{" "}
             <strong className="text-foreground">14-day free trial</strong>, then ongoing management
             from <strong className="text-foreground">$100/week</strong>.
           </p>
@@ -128,7 +128,7 @@ function LandingPage() {
               >
                 Growth Monster
               </a>
-              , we combine proven ad strategy with AI-driven speed: audience research, creative, and
+              , we combine proven ad strategy with real speed: audience research, creative, and
               campaign build-out happen in hours, not weeks. You approve, we launch — and your ads
               are live within 48 hours of onboarding.
             </p>
@@ -143,7 +143,7 @@ function LandingPage() {
               {
                 n: "2",
                 t: "We build & launch",
-                d: "AI-powered campaign setup, creative, and targeting — live in 48hrs.",
+                d: "Campaign setup, creative, and targeting — live in 48hrs.",
               },
               {
                 n: "3",
@@ -188,7 +188,7 @@ function LandingPage() {
                 d: "Ongoing optimization at a fraction of traditional agency fees.",
               },
               {
-                t: "AI-driven optimization",
+                t: "Continuous optimization",
                 d: "Budgets, targeting, and creative tuned continuously for performance.",
               },
             ].map((b) => (
