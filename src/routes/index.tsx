@@ -1,4 +1,6 @@
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchCalendarFreeSlots, submitCalendarBooking, getBrowserTimezone } from "../lib/booking";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -61,25 +63,22 @@ function LandingPage() {
           aria-hidden
           className="pointer-events-none absolute inset-0"
           style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, var(--accent) 0%, transparent 70%)",
+            background: "radial-gradient(60% 50% at 50% 0%, var(--accent) 0%, transparent 70%)",
           }}
         />
         <div className="relative mx-auto max-w-5xl px-6 pb-20 pt-20 text-center md:pt-28">
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-secondary px-4 py-1.5 text-sm font-semibold text-ink-soft">
-            <span className="h-2 w-2 rounded-full bg-primary" />
-            A service offering from Growth Monster
+            <span className="h-2 w-2 rounded-full bg-primary" />A service offering from Growth
+            Monster
           </p>
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
-            Your ads could be running in{" "}
-            <span className="text-primary">48 hours.</span>
+            Your ads could be running in <span className="text-primary">48 hours.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
-            AI ADS Agency plans, launches, and manages your ad campaigns with AI
-            precision — so you get results without the agency price tag. Start
-            with a <strong className="text-foreground">14-day free trial</strong>,
-            then ongoing management from{" "}
-            <strong className="text-foreground">$100/week</strong>.
+            AI ADS Agency plans, launches, and manages your ad campaigns with AI precision — so you
+            get results without the agency price tag. Start with a{" "}
+            <strong className="text-foreground">14-day free trial</strong>, then ongoing management
+            from <strong className="text-foreground">$100/week</strong>.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <CtaButton large>Book Your Onboarding</CtaButton>
@@ -95,13 +94,8 @@ function LandingPage() {
               { k: "14 days", v: "Free trial — full service" },
               { k: "$100/wk", v: "Ongoing management, starting at" },
             ].map((f) => (
-              <div
-                key={f.k}
-                className="rounded-2xl border border-border bg-card p-6 shadow-sm"
-              >
-                <div className="font-display text-3xl font-extrabold text-primary">
-                  {f.k}
-                </div>
+              <div key={f.k} className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+                <div className="font-display text-3xl font-extrabold text-primary">{f.k}</div>
                 <div className="mt-1 text-sm text-muted-foreground">{f.v}</div>
               </div>
             ))}
@@ -117,10 +111,9 @@ function LandingPage() {
           </h2>
           <div className="mt-10 space-y-6 text-lg leading-relaxed text-muted-foreground">
             <p>
-              Most businesses lose weeks — sometimes months — waiting on
-              traditional agencies: strategy calls, creative rounds, media
-              plans, onboarding invoices. Meanwhile, your competitors are
-              collecting the customers you could be reaching today.
+              Most businesses lose weeks — sometimes months — waiting on traditional agencies:
+              strategy calls, creative rounds, media plans, onboarding invoices. Meanwhile, your
+              competitors are collecting the customers you could be reaching today.
             </p>
             <p>
               We built AI ADS Agency to fix that. Backed by{" "}
@@ -132,10 +125,9 @@ function LandingPage() {
               >
                 Growth Monster
               </a>
-              , we combine proven ad strategy with AI-driven speed: audience
-              research, creative, and campaign build-out happen in hours, not
-              weeks. You approve, we launch — and your ads are live within 48
-              hours of onboarding.
+              , we combine proven ad strategy with AI-driven speed: audience research, creative, and
+              campaign build-out happen in hours, not weeks. You approve, we launch — and your ads
+              are live within 48 hours of onboarding.
             </p>
           </div>
           <div className="mt-12 grid gap-4 md:grid-cols-3">
@@ -156,10 +148,7 @@ function LandingPage() {
                 d: "Continuous monitoring and optimization from $100/week.",
               },
             ].map((s) => (
-              <div
-                key={s.n}
-                className="rounded-2xl border border-border bg-background p-6"
-              >
+              <div key={s.n} className="rounded-2xl border border-border bg-background p-6">
                 <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary font-display font-extrabold text-primary-foreground">
                   {s.n}
                 </div>
@@ -178,9 +167,8 @@ function LandingPage() {
             The payoff: customers, not complexity
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
-            You don't pay for meetings, dashboards, or account managers. You pay
-            for one thing — campaigns that bring in business. Here's what you
-            get:
+            You don't pay for meetings, dashboards, or account managers. You pay for one thing —
+            campaigns that bring in business. Here's what you get:
           </p>
           <div className="mt-12 grid gap-4 text-left md:grid-cols-2">
             {[
@@ -201,10 +189,7 @@ function LandingPage() {
                 d: "Budgets, targeting, and creative tuned continuously for performance.",
               },
             ].map((b) => (
-              <div
-                key={b.t}
-                className="rounded-2xl border border-border bg-card p-6 shadow-sm"
-              >
+              <div key={b.t} className="rounded-2xl border border-border bg-card p-6 shadow-sm">
                 <h3 className="font-bold text-foreground">{b.t}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{b.d}</p>
               </div>
@@ -216,13 +201,9 @@ function LandingPage() {
       {/* Pricing / offer */}
       <section className="bg-ink py-20 text-white">
         <div className="mx-auto max-w-4xl px-6 text-center">
-          <h2 className="text-3xl font-extrabold md:text-4xl">
-            One simple offer
-          </h2>
+          <h2 className="text-3xl font-extrabold md:text-4xl">One simple offer</h2>
           <div className="mx-auto mt-12 max-w-md rounded-3xl border border-primary/40 bg-white/5 p-10 backdrop-blur">
-            <div className="font-display text-6xl font-extrabold text-primary">
-              $0
-            </div>
+            <div className="font-display text-6xl font-extrabold text-primary">$0</div>
             <p className="mt-2 font-semibold">First 14 days — free trial</p>
             <div className="my-6 h-px bg-white/15" />
             <p className="text-sm text-white/70">Then ongoing management</p>
@@ -250,7 +231,7 @@ function LandingPage() {
         </div>
       </section>
 
-      {/* Final CTA */}
+      {/* Final CTA + booking */}
       <section id="onboarding" className="py-24">
         <div className="mx-auto max-w-3xl px-6 text-center">
           <Logo className="mx-auto h-14 w-auto" />
@@ -258,8 +239,7 @@ function LandingPage() {
             Ready to see your ads running in 48 hours?
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
-            Book your onboarding call today. Your 14-day free trial starts the
-            moment we do.
+            Book your onboarding call today. Your 14-day free trial starts the moment we do.
           </p>
           <div className="mt-10">
             <CtaButton large>Book Your Onboarding</CtaButton>
@@ -275,6 +255,7 @@ function LandingPage() {
               growthmonster.org
             </a>
           </p>
+          <BookingWidget />
         </div>
       </section>
 
@@ -284,6 +265,187 @@ function LandingPage() {
           <p>© {new Date().getFullYear()} AI ADS Agency · A Growth Monster service</p>
         </div>
       </footer>
+    </div>
+  );
+}
+
+const LOCATION_ID = "uDrkCUWr9CIY1iBpi0Qc";
+const CALENDAR_ID = "va3q63hRDonoLgp4AChu";
+
+function BookingWidget() {
+  const [slots, setSlots] = useState<string[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
+  const [form, setForm] = useState({ firstName: "", lastName: "", email: "", phone: "" });
+  const [submitting, setSubmitting] = useState(false);
+  const [booked, setBooked] = useState(false);
+
+  useEffect(() => {
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    const end = start.getTime() + 14 * 24 * 60 * 60 * 1000;
+    setLoading(true);
+    setError(null);
+    fetchCalendarFreeSlots(CALENDAR_ID, start.getTime(), end)
+      .then((data) => {
+        const all: string[] = [];
+        for (const day of Object.values(data)) {
+          if (day?.slots) all.push(...day.slots);
+        }
+        setSlots(all);
+      })
+      .catch(() => setError("Couldn't load available times. Please try again."))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const grouped = useMemo(() => {
+    const map = new Map<string, string[]>();
+    for (const slot of slots) {
+      const key = slot.slice(0, 10);
+      map.set(key, [...(map.get(key) ?? []), slot]);
+    }
+    return [...map.entries()];
+  }, [slots]);
+
+  const formatSlot = (slot: string) =>
+    new Date(slot).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+
+  const formatDay = (key: string) =>
+    new Date(key + "T12:00:00").toLocaleDateString([], {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+    });
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedSlot) return;
+    setSubmitting(true);
+    setError(null);
+    try {
+      await submitCalendarBooking({
+        locationId: LOCATION_ID,
+        calendarId: CALENDAR_ID,
+        ...form,
+        selectedSlot,
+        selectedTimezone: getBrowserTimezone(),
+      });
+      setBooked(true);
+    } catch {
+      setError("Booking failed. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (booked) {
+    return (
+      <div className="mx-auto mt-12 max-w-xl rounded-3xl border border-primary/40 bg-card p-10">
+        <h3 className="font-display text-2xl font-extrabold text-primary">You're booked! 🎉</h3>
+        <p className="mt-3 text-muted-foreground">
+          Your onboarding call is confirmed for{" "}
+          <strong className="text-foreground">
+            {new Date(selectedSlot!).toLocaleString([], {
+              weekday: "long",
+              month: "long",
+              day: "numeric",
+              hour: "numeric",
+              minute: "2-digit",
+            })}
+          </strong>
+          . We'll email you the details — your 14-day free trial starts now.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto mt-12 max-w-xl rounded-3xl border border-border bg-card p-8 text-left shadow-sm">
+      <h3 className="font-display text-xl font-extrabold">Book your onboarding</h3>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Pick a time below — takes less than a minute.
+      </p>
+
+      {loading && <p className="mt-6 text-sm text-muted-foreground">Loading available times…</p>}
+      {error && !loading && <p className="mt-6 text-sm text-destructive">{error}</p>}
+      {!loading && !error && slots.length === 0 && (
+        <p className="mt-6 text-sm text-muted-foreground">
+          No open times in the next two weeks — check back soon.
+        </p>
+      )}
+
+      {!loading && grouped.length > 0 && (
+        <div className="mt-6 max-h-64 space-y-4 overflow-y-auto pr-1">
+          {grouped.map(([day, daySlots]) => (
+            <div key={day}>
+              <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                {formatDay(day)}
+              </div>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {daySlots.map((slot) => (
+                  <button
+                    key={slot}
+                    type="button"
+                    onClick={() => setSelectedSlot(slot)}
+                    className={
+                      selectedSlot === slot
+                        ? "rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground"
+                        : "rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+                    }
+                  >
+                    {formatSlot(slot)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {selectedSlot && (
+        <form onSubmit={handleSubmit} className="mt-6 space-y-3">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <input
+              required
+              placeholder="First name"
+              value={form.firstName}
+              onChange={(e) => setForm({ ...form, firstName: e.target.value })}
+              className="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+            <input
+              required
+              placeholder="Last name"
+              value={form.lastName}
+              onChange={(e) => setForm({ ...form, lastName: e.target.value })}
+              className="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+          </div>
+          <input
+            required
+            type="email"
+            placeholder="Email"
+            value={form.email}
+            onChange={(e) => setForm({ ...form, email: e.target.value })}
+            className="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+          />
+          <input
+            required
+            type="tel"
+            placeholder="Phone"
+            value={form.phone}
+            onChange={(e) => setForm({ ...form, phone: e.target.value })}
+            className="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+          />
+          <button
+            type="submit"
+            disabled={submitting}
+            className="w-full rounded-full bg-primary px-6 py-3.5 text-base font-bold text-primary-foreground transition-colors hover:bg-lime-bright disabled:opacity-60"
+          >
+            {submitting ? "Booking…" : "Confirm Booking"}
+          </button>
+        </form>
+      )}
     </div>
   );
 }
