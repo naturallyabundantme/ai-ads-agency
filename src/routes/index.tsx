@@ -107,6 +107,9 @@ function LandingPage() {
         </div>
       </section>
 
+      {/* Testimonials */}
+      <Testimonials />
+
       {/* Story */}
       <section className="bg-card py-20">
         <div className="mx-auto max-w-4xl px-6">
@@ -224,9 +227,6 @@ function LandingPage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <Testimonials />
-
       {/* Story */}
       <section className="bg-card py-20">
         <div className="mx-auto max-w-4xl px-6 text-center">
@@ -303,7 +303,7 @@ function LandingPage() {
         <div className="mx-auto max-w-3xl px-6 text-center">
           <Logo className="mx-auto h-14 w-auto" />
           <h2 className="mt-8 text-3xl font-extrabold md:text-5xl">
-            Ready for qualified leads in 48 hours?
+            Ready for consistent qualified leads?
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
             Book your onboarding call today. Your 14-day free trial starts from the date of your
