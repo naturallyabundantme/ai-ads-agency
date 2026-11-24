@@ -110,7 +110,7 @@ function LandingPage() {
       <section className="bg-card py-20">
         <div className="mx-auto max-w-4xl px-6">
           <h2 className="text-center text-3xl font-extrabold md:text-4xl">
-            The story: ads shouldn't take months
+            Why: ads shouldn't take months
           </h2>
           <div className="mt-10 space-y-6 text-lg leading-relaxed text-muted-foreground">
             <p>
