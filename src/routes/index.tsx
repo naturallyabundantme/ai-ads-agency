@@ -107,66 +107,6 @@ function LandingPage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <Testimonials />
-
-      {/* Story */}
-      <section className="bg-card py-20">
-        <div className="mx-auto max-w-4xl px-6">
-          <h2 className="text-center text-3xl font-extrabold md:text-4xl">
-            Why: ads shouldn't take months
-          </h2>
-          <div className="mt-10 space-y-6 text-lg leading-relaxed text-muted-foreground">
-            <p>
-              Most businesses lose weeks — sometimes months — waiting on traditional agencies:
-              strategy calls, creative rounds, media plans, onboarding invoices. Meanwhile, your
-              competitors are collecting the customers you could be reaching today.
-            </p>
-            <p>
-              We built AI ADS Agency to fix that. Backed by{" "}
-              <a
-                href="https://growthmonster.org"
-                target="_blank"
-                rel="noreferrer"
-                className="font-semibold text-primary underline underline-offset-4"
-              >
-                Growth Monster
-              </a>
-              , we combine proven ad strategy with real speed: audience research, creative, and
-              campaign build-out happen in hours, not weeks. You approve, we launch — and your ads
-              are live within 48 hours of onboarding.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
-            {[
-              {
-                n: "1",
-                t: "Book onboarding",
-                d: "A quick call to understand your business, offer, and goals.",
-              },
-              {
-                n: "2",
-                t: "We build & launch",
-                d: "Campaign setup, creative, and targeting — live in 48hrs.",
-              },
-              {
-                n: "3",
-                t: "We manage & optimize",
-                d: "Continuous monitoring and optimization from $100/week.",
-              },
-            ].map((s) => (
-              <div key={s.n} className="rounded-2xl border border-border bg-background p-6">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary font-display font-extrabold text-primary-foreground">
-                  {s.n}
-                </div>
-                <h3 className="mt-4 font-bold">{s.t}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{s.d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Social proof */}
       <section className="py-20">
         <div className="mx-auto max-w-5xl px-6">
@@ -221,6 +161,66 @@ function LandingPage() {
                     className="max-h-full max-w-full object-contain opacity-70 transition-opacity hover:opacity-100"
                   />
                 )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <Testimonials />
+
+      {/* Story */}
+      <section className="bg-card py-20">
+        <div className="mx-auto max-w-4xl px-6">
+          <h2 className="text-center text-3xl font-extrabold md:text-4xl">
+            Why: ads shouldn't take months
+          </h2>
+          <div className="mt-10 space-y-6 text-lg leading-relaxed text-muted-foreground">
+            <p>
+              Most businesses lose weeks — sometimes months — waiting on traditional agencies:
+              strategy calls, creative rounds, media plans, onboarding invoices. Meanwhile, your
+              competitors are collecting the customers you could be reaching today.
+            </p>
+            <p>
+              We built AI ADS Agency to fix that. Backed by{" "}
+              <a
+                href="https://growthmonster.org"
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-primary underline underline-offset-4"
+              >
+                Growth Monster
+              </a>
+              , we combine proven ad strategy with real speed: audience research, creative, and
+              campaign build-out happen in hours, not weeks. You approve, we launch — and your ads
+              are live within 48 hours of onboarding.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {[
+              {
+                n: "1",
+                t: "Book onboarding",
+                d: "A quick call to understand your business, offer, and goals.",
+              },
+              {
+                n: "2",
+                t: "We build & launch",
+                d: "Campaign setup, creative, and targeting — live in 48hrs.",
+              },
+              {
+                n: "3",
+                t: "We manage & optimize",
+                d: "Continuous monitoring and optimization from $100/week.",
+              },
+            ].map((s) => (
+              <div key={s.n} className="rounded-2xl border border-border bg-background p-6">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary font-display font-extrabold text-primary-foreground">
+                  {s.n}
+                </div>
+                <h3 className="mt-4 font-bold">{s.t}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{s.d}</p>
               </div>
             ))}
           </div>
