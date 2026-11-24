@@ -163,8 +163,96 @@ function LandingPage() {
         </div>
       </section>
 
-      {/* Payoff */}
+      {/* Social proof */}
       <section className="py-20">
+        <div className="mx-auto max-w-5xl px-6">
+          <h2 className="text-center text-3xl font-extrabold md:text-4xl">
+            Trusted by businesses like yours
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-muted-foreground">
+            Backed by Growth Monster — the team behind results for brands across real estate,
+            retail, design, and e-commerce.
+          </p>
+          <div className="mt-10 grid grid-cols-2 items-center gap-4 sm:grid-cols-3 md:grid-cols-6">
+            {[
+              {
+                src: "https://assets.cdn.filesafe.space/uDrkCUWr9CIY1iBpi0Qc/media/69ba0c67dac584656fb41454.png",
+                alt: "First National",
+              },
+              {
+                src: "https://vibe.filesafe.space/1778784211345089200/attachments/134f705e-1497-49a0-94d6-638d3e3bbf9a.png",
+                alt: "BuyIt4U",
+              },
+              {
+                src: "https://vibe.filesafe.space/1778784211345089200/attachments/d4d5ca77-92d9-4ece-b67b-b37e84f72fb3.png",
+                alt: "Kraft People",
+              },
+              {
+                src: "https://vibe.filesafe.space/1778784211345089200/attachments/1dba6563-c1b3-4ca2-8c01-6c792c697e3c.png",
+                alt: "The Off-Grid Shop",
+              },
+              {
+                src: "https://vibe.filesafe.space/1778784211345089200/attachments/ecdced79-6dfa-4cb0-b196-cd041f032ede.png",
+                alt: "Mi Co",
+              },
+              {
+                src: "https://assets.cdn.filesafe.space/uDrkCUWr9CIY1iBpi0Qc/media/69ba0c679ab5e26e086ddef0.png",
+                alt: "Ray White",
+              },
+            ].map((c) => (
+              <div
+                key={c.alt}
+                className="flex h-20 items-center justify-center rounded-2xl border border-border bg-background p-4"
+              >
+                <img
+                  src={c.src}
+                  alt={`${c.alt} logo`}
+                  loading="lazy"
+                  className="max-h-full max-w-full object-contain opacity-70 transition-opacity hover:opacity-100"
+                />
+              </div>
+            ))}
+          </div>
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {[
+              {
+                q: "They immediately stepped in and delivered a key marketing document within an extremely tight timeframe — a very high professional standard, aligned perfectly with my branding.",
+                n: "Ann-Maree",
+                r: "SelectWise Property Group",
+              },
+              {
+                q: "Very informative and knowledgeable. The team made the whole process simple and clear from day one.",
+                n: "Lainie",
+                r: "Client",
+              },
+              {
+                q: "Thanks to the team's willingness to listen without judgement and simple, grounded strategies, I'm in a completely different place today.",
+                n: "Reisha Terene",
+                r: "Client",
+              },
+            ].map((t) => (
+              <figure
+                key={t.n}
+                className="flex flex-col rounded-2xl border border-border bg-background p-6"
+              >
+                <div className="text-primary" aria-hidden>
+                  ★★★★★
+                </div>
+                <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  "{t.q}"
+                </blockquote>
+                <figcaption className="mt-4">
+                  <div className="font-bold text-foreground">{t.n}</div>
+                  <div className="text-sm text-muted-foreground">{t.r}</div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Story */}
+      <section className="bg-card py-20">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <h2 className="text-3xl font-extrabold md:text-4xl">
             The payoff: customers, not complexity
