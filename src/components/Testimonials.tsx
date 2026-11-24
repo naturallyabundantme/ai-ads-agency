@@ -10,34 +10,10 @@ const videoTestimonials = [
       "https://vibe.filesafe.space/1795475546740319208/assets/51bbe119-fead-4eae-95c8-24486d07d9ed.png",
   },
   {
-    name: "Anna Woodley",
-    role: "Entice Digital Marketing",
-    videoUrl:
-      "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447e3855359b172cb08.mp4",
-    poster:
-      "https://vibe.filesafe.space/1795475546740319208/assets/51bbe119-fead-4eae-95c8-24486d07d9ed.png",
-  },
-  {
     name: "Marnie Ndour",
     role: "SpaDigitals",
     videoUrl:
       "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447789b902a06ab2882.mp4",
-    poster:
-      "https://vibe.filesafe.space/1795475546740319208/assets/7d26a2f9-66d0-497c-9757-5300854f500e.png",
-  },
-  {
-    name: "Marnie Ndour",
-    role: "SpaDigitals",
-    videoUrl:
-      "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447c12f95f200af8d2a.mp4",
-    poster:
-      "https://vibe.filesafe.space/1795475546740319208/assets/7d26a2f9-66d0-497c-9757-5300854f500e.png",
-  },
-  {
-    name: "Marnie Ndour",
-    role: "SpaDigitals",
-    videoUrl:
-      "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/668784478f5b1285d7fb6840.mp4",
     poster:
       "https://vibe.filesafe.space/1795475546740319208/assets/7d26a2f9-66d0-497c-9757-5300854f500e.png",
   },
@@ -67,9 +43,6 @@ const videoTestimonials = [
   },
 ];
 
-const imageTestimonialUrl =
-  "https://vibe.filesafe.space/1795475546740319208/assets/391b55b7-e729-46a6-9221-52c5e626d6f3.png";
-
 const textTestimonials = [
   {
     q: "They immediately stepped in and delivered a key marketing document within an extremely tight timeframe — a very high professional standard, aligned perfectly with my branding.",
@@ -77,7 +50,7 @@ const textTestimonials = [
     r: "SelectWise Property Group",
   },
   {
-    q: "Very informative and knowledgeable. The team made the whole process simple and clear from day one.",
+    q: "Very informative and knowledgeable.",
     n: "Lainie",
     r: "Client",
   },
@@ -140,16 +113,6 @@ export function Testimonials() {
               </div>
             </button>
           ))}
-        </div>
-
-        {/* Image testimonial */}
-        <div className="mt-6 overflow-hidden rounded-2xl border border-border bg-background p-4 shadow-sm">
-          <img
-            src={imageTestimonialUrl}
-            alt="Anna Woodley — Entice Digital Marketing testimonial"
-            loading="lazy"
-            className="mx-auto w-full max-w-2xl rounded-lg object-contain"
-          />
         </div>
 
         {/* Text testimonials */}
