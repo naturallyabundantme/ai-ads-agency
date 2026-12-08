@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -34,12 +35,13 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
-  console.error(error);
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
+  const err = error instanceof Error ? error : new Error(String(error));
+  console.error(err);
   const router = useRouter();
   useEffect(() => {
-    reportVibeError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
+    reportVibeError(err, { boundary: "tanstack_root_error_component" });
+  }, [err]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -86,6 +88,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      {
+        rel: "icon",
+        type: "image/webp",
+        href: "https://vibe.filesafe.space/1778628802495096443/assets/ba3d255a-62e0-4760-9f9f-89e2010ccb09.webp",
+      },
+      {
+        rel: "apple-touch-icon",
+        href: "https://vibe.filesafe.space/1778628802495096443/assets/ba3d255a-62e0-4760-9f9f-89e2010ccb09.webp",
+      },
       {
         rel: "stylesheet",
         href: appCss,
